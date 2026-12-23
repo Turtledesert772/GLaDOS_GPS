@@ -44,9 +44,17 @@ L'idée vient d'une vidéo de montage où GLaDOS accompagne un trajet. Ici, c'es
 - Choisis un départ éloigné de toi pour voir un itinéraire en aperçu. Il ne peut pas être suivi, car le guidage a besoin de ta vraie position.
 - Le test de la voix (Paramètres > Tester la voix) fait parler GLaDOS tout de suite.
 
+## Obtenir l'appli
+
+**Je ne peux malheureusement pas mettre l'APK compilé en téléchargement direct.** Il contient des voix entraînées sur l'audio du jeu et réutilise l'univers de GLaDOS, qui appartiennent à Valve : le diffuser publiquement ne serait pas respectueux de leurs droits. Ce dépôt ne contient donc que le **code source**.
+
+Deux solutions :
+1. **Me demander l'APK.** Écris-moi à **gps.retour@proton.me** et je te l'enverrai par WeTransfer, à titre personnel et non commercial.
+2. **Le reconstruire toi-même.** Donne l'adresse de ce dépôt à un assistant de code comme **Claude Code** ou **ChatGPT** et demande-lui de récupérer le code et de reconstruire l'APK. Ce n'est pas clé en main : il faut aller chercher le moteur de voix et les modèles de voix à leurs sources d'origine, et adapter `build.sh`. Les étapes et les liens sont dans [`BUILD.md`](BUILD.md).
+
 ## Installation
 
-1. Copie le fichier `.apk` sur ton téléphone Android (**environ 160 Mo**, à cause des voix).
+1. Une fois que tu as le fichier `.apk`, copie-le sur ton téléphone Android (**environ 160 Mo**, à cause des voix).
 2. Ouvre-le. Android te demandera d'autoriser l'installation depuis cette source : c'est normal, l'appli n'est pas sur le Play Store.
 3. Au premier lancement, accepte la **localisation précise**.
 4. Le premier démarrage de la voix copie le modèle dans l'appli : compte une vingtaine de secondes.
@@ -127,9 +135,17 @@ The idea came from a video edit showing GLaDOS as a travel companion. This one i
 - Pick a start point far from you to see a route preview. It cannot be followed, because guidance needs your real position.
 - The voice test (Settings > Test the voice) makes GLaDOS speak right away.
 
+## Getting the app
+
+**Unfortunately I cannot offer the compiled APK as a direct download.** It contains voices trained on the game's audio and reuses GLaDOS's universe, which belong to Valve: distributing it publicly would not respect their rights. This repository therefore contains the **source code** only.
+
+Two options:
+1. **Ask me for the APK.** Write to **gps.retour@proton.me** and I will send it to you through WeTransfer, for personal, non-commercial use.
+2. **Rebuild it yourself.** Give this repository's address to a coding assistant such as **Claude Code** or **ChatGPT** and ask it to fetch the code and rebuild the APK. It is not turnkey: the voice engine and voice models must be fetched from their original sources, and `build.sh` must be adapted. The steps and links are in [`BUILD.md`](BUILD.md).
+
 ## Installation
 
-1. Copy the `.apk` file to your Android phone (**about 160 MB**, because of the voices).
+1. Once you have the `.apk` file, copy it to your Android phone (**about 160 MB**, because of the voices).
 2. Open it. Android will ask you to allow installs from this source: that is normal, the app is not on the Play Store.
 3. On first launch, allow **precise location**.
 4. The first voice start copies the model into the app: allow about twenty seconds.

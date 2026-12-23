@@ -17,3 +17,6 @@ www/vendor/
 *.jks
 .env
 token
+
+# Copie locale du README (le dépôt utilise README.md)
+readme_glados_gps_v1.0.md

@@ -66,7 +66,7 @@ patch_android() {
   else
     mkdir -p "$A/src/main/assets/kokoro"; cp -ru "$B/voice/kokoro/." "$A/src/main/assets/kokoro/"
   fi
-  # Icône : fournie par l'utilisateur dans assets/icone_glados_v1.0.png (non publiée dans le dépôt) ; sinon icône Capacitor par défaut.
+  # Icône : fournie par l'utilisateur dans assets/icone_glados_v1.0.png (générée par l'utilisateur, publiée dans le dépôt) ; sinon icône Capacitor par défaut.
   if [ -f "$SRC/assets/icone_glados_v1.0.png" ]; then python3 -I "$SRC/tools/make_icon.py" "$SRC/assets/icone_glados_v1.0.png" "$A/src/main/res"; fi
   python3 - "$A/src/main/AndroidManifest.xml" <<'PY'
 import sys

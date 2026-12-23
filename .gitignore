@@ -17,6 +17,3 @@ www/vendor/
 *.jks
 .env
 token
-
-# Icône de l'appli : non publiée (provenance non établie)
-assets/icone_glados_v1.0.png

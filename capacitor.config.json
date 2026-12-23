@@ -1,0 +1,9 @@
+{
+  "appId": "fr.nyx0r.gladosgps",
+  "appName": "GLaDOS GPS",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

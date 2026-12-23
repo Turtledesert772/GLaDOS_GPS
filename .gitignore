@@ -1,0 +1,22 @@
+# Le gros (modèles de voix, APK, node_modules, projet Android généré) vit hors du dépôt : voir build.sh
+node_modules/
+android/
+apk/
+voice/
+logs/
+*.apk
+*.aab
+*.onnx
+*.pcm
+# Fichiers générés au build
+www/logdefault.js
+www/vendor/
+# Secrets : ne jamais les versionner
+*.key
+*.keystore
+*.jks
+.env
+token
+
+# Icône de l'appli : non publiée (provenance non établie)
+assets/icone_glados_v1.0.png

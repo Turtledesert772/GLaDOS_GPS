@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- GLaDOS GPS — développé par TurtleDesert avec Claude Code -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#04070d">
+  <title>GLaDOS GPS</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Haut : menu, titre (état du GPS), boussole ; puis bandeau de guidage -->
+  <div id="top">
+    <div id="hudbar">
+      <button id="menuBtn" class="g sq" aria-label="Paramètres"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
+      <div id="hudTitle"><span data-i18n="sector"></span><small id="gps"></small></div>
+      <button id="compass" class="g sq" aria-label="Nord">
+        <svg viewBox="0 0 48 48" id="needle"><circle cx="24" cy="24" r="19" fill="none" stroke="#2bd9ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M24 6l6 18H18z" fill="#ff3b4e"/><path d="M24 42l-6-18h12z" fill="#5d7585"/><circle cx="24" cy="24" r="2" fill="#04070d"/></svg>
+      </button>
+    </div>
+    <div id="banner" hidden>
+      <span id="arrow">↑</span>
+      <div class="bt"><div id="bdist"></div><div id="btext"></div></div>
+    </div>
+  </div>
+
+  <!-- Bas : boutons latéraux, fiches, puis le dock (raccourcis, recherche, onglets) -->
+  <div id="bottom">
+    <div id="toast" hidden></div>
+    <div id="side">
+      <button id="layersBtn" class="g sq" aria-label="Calques"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg></button>
+      <button id="pitchBtn" class="g sq" aria-label="Vue 3D"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+      <button id="locate" class="g sq" aria-label="Recentrer"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    </div>
+    <div id="preview" class="sheet g" hidden>
+      <div class="ptxt">
+        <b id="ptitle"></b><span id="pinfo"></span>
+        <div class="prow">
+          <button id="fromBtn" class="mchip"><span data-i18n="fromLabel"></span> <b id="fromName"></b></button>
+          <button id="modeCar" class="mchip on" aria-label="Voiture"><svg class="i" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M3 16h18M7 19v-3M17 19v-3"/></svg></button>
+          <button id="modeWalk" class="mchip" aria-label="Marche"><svg class="i" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M12 8l-2 5 3 2v5M12 8l3 3 3 1M10 13l-2 6"/></svg></button>
+          <button id="favBtn" class="mchip" aria-label="Favori"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg></button>
+        </div>
+      </div>
+      <div class="btns"><button id="cancel" class="ghost" data-i18n="cancel"></button><button id="go" data-i18n="go"></button></div>
+    </div>
+    <div id="navbar" class="sheet g" hidden>
+      <div class="ptxt"><b id="rem"></b><span id="errs"></span></div>
+      <div class="btns"><button id="stop" class="ghost" data-i18n="stop"></button></div>
+    </div>
+    <div id="dock">
+      <div id="chips">
+        <button id="chipHome" class="g chip"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span data-i18n="home"></span></button>
+        <button id="chipWork" class="g chip"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11"/><path d="M9 8V5h6v3"/></svg><span data-i18n="work"></span></button>
+        <button id="chipAdd" class="g chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add"></span></button>
+      </div>
+      <button id="searchBtn" class="g search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg><span data-i18n="searchHere"></span></button>
+      <div class="tabs">
+      <button class="g tab" data-tab="explore"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="tabExplore"></span></button>
+      <button class="g tab" data-tab="trips"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 000-6H9a3 3 0 010-6h7"/></svg><span data-i18n="tabTrips"></span></button>
+      <button class="g tab" data-tab="favs"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg><span data-i18n="tabFavs"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Écran de recherche : départ (ligne 1) et arrivée (ligne 2) -->
+  <section id="planner" class="screen" hidden>
+    <div id="assignTitle" hidden></div>
+    <header class="planner-head">
+      <button id="plBack" class="round flat" aria-label="Retour"><svg viewBox="0 0 24 24" class="ic"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+      <div class="fields">
+        <div class="frow"><span class="dot from"></span><input id="fFrom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+        <div class="frow"><span class="dot to"></span><input id="fTo" type="search" data-i18n-ph="toPh" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+      </div>
+    </header>
+    <ul id="plResults"></ul>
+  </section>
+
+  <!-- Trajets récents et favoris -->
+  <section id="lists" class="screen" hidden>
+    <header class="set-head"><h2 id="listTitle"></h2><button id="listClose" class="ghost" data-i18n="close"></button></header>
+    <div class="set-body" id="listBody"></div>
+    <div class="tabs tabs2">
+      <button class="g tab" data-tab="explore"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="tabExplore"></span></button>
+      <button class="g tab" data-tab="trips"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 000-6H9a3 3 0 010-6h7"/></svg><span data-i18n="tabTrips"></span></button>
+      <button class="g tab" data-tab="favs"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg><span data-i18n="tabFavs"></span></button>
+    </div>
+  </section>
+
+  <!-- Paramètres : une fenêtre à part, avec son bouton Fermer -->
+  <section id="settings" class="screen" hidden>
+    <header class="set-head">
+      <h2 data-i18n="settings"></h2>
+      <button id="stClose" class="ghost" data-i18n="close"></button>
+    </header>
+    <div class="set-body">
+      <h3 data-i18n="secGeneral"></h3>
+      <button id="mLang" class="row"></button>
+      <button id="mAnim" class="row"></button>
+      <button id="mMap" class="row"></button>
+      <h3 data-i18n="secVoice"></h3>
+      <button id="mEngine" class="row"></button>
+      <button id="mMute" class="row"></button>
+      <button id="mRobot" class="row"></button>
+      <button id="mTest" class="row" data-i18n="mTest"></button>
+      <h3 data-i18n="secTools"></h3>
+      <button id="mSim" class="row" data-i18n="mSim"></button>
+      <button id="mDev" class="row" data-i18n="mDev"></button>
+      <button id="mSpeed" class="row"></button>
+      <button id="mDemo" class="row" data-i18n="mDemo"></button>
+      <h3 data-i18n="secLog"></h3>
+      <div id="log"></div>
+      <h3 data-i18n="secLlm"></h3>
+      <button id="mLlm" class="row"></button>
+      <input id="llmKey" class="field" type="password" data-i18n-ph="llmKeyPh" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="llmModel" class="field" type="text" data-i18n-ph="llmModelPh" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="mLlmNow" class="row" data-i18n="mLlmNow"></button>
+      <button id="mPhrases" class="row"></button>
+      <div id="llmState"></div>
+      <div id="llmInfo" data-i18n="llmInfo"></div>
+      <h3 data-i18n="secDebug"></h3>
+      <button id="mLog" class="row"></button>
+      <input id="logUrl" class="field" type="text" data-i18n-ph="logUrlPh" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="mLogNow" class="row" data-i18n="mLogNow"></button>
+      <div id="logState"></div>
+      <h3 data-i18n="secAbout"></h3>
+      <button id="mAbout" class="row" data-i18n="mAbout"></button>
+    </div>
+  </section>
+
+  <section id="about" class="screen" hidden>
+    <header class="set-head">
+      <h2 data-i18n="abTitle"></h2>
+      <button id="abClose" class="ghost" data-i18n="close"></button>
+    </header>
+    <div class="set-body">
+      <div id="abHero"><b>GLaDOS GPS</b><span id="abVer" role="button" tabindex="0"></span></div>
+      <p id="abIntro" data-i18n="abIntro"></p>
+      <p id="abFan" class="ab-warn" data-i18n="abFan"></p>
+      <h3 data-i18n="abOsm"></h3>
+      <p data-i18n="abOsmTxt"></p>
+      <h3 data-i18n="abLibs"></h3>
+      <div id="abList"></div>
+      <h3 data-i18n="abPriv"></h3>
+      <p data-i18n="abPrivTxt"></p>
+      <div id="abSign"></div>
+    </div>
+  </section>
+
+  <section id="phrases" class="screen" hidden>
+    <header class="set-head">
+      <h2 data-i18n="phTitle"></h2>
+      <button id="phClose" class="ghost" data-i18n="close"></button>
+    </header>
+    <div class="ph-bar">
+      <button id="phGen" class="mchip on" data-i18n="phGen"></button>
+      <button id="phHand" class="mchip" data-i18n="phHand"></button>
+    </div>
+    <div id="phCats" class="ph-cats"></div>
+    <div id="phList" class="set-body"></div>
+    <div class="ph-foot"><button id="phClear" class="ghost"></button></div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

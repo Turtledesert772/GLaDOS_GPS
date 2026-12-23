@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maquette accueil v1.1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#cfefff;font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
+#wrap{width:min(360px,100%);container-type:inline-size}
+.phone{position:relative;width:100%;aspect-ratio:360/740;border:2px solid #394154;border-radius:11cqw;overflow:hidden;background:radial-gradient(circle at 50% 55%,#0d2233,#04070d 75%)}
+.map{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.ui{position:absolute;left:0;top:0;width:360px;height:740px;transform-origin:0 0}
+.g{position:absolute;background:rgba(8,28,44,.82);border:1px solid #2bd9ff66;color:#cfefff;cursor:pointer;font:inherit;display:flex;align-items:center;justify-content:center;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.g:active{background:#2bd9ff44}
+svg.i,.g svg{width:22px;height:22px;fill:none;stroke:#5fe4ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sq{width:48px;height:48px}
+.n{position:absolute;z-index:3;min-width:18px;height:18px;border-radius:9px;background:#ffb02e;color:#14100a;font:700 11px/18px system-ui;text-align:center}
+.off .n{display:none}
+.title{position:absolute;top:30px;left:0;width:100%;text-align:center;font-size:11px;letter-spacing:4px;color:#5fe4ff}
+.title small{display:block;margin-top:3px;letter-spacing:2px;color:#6e93a8;font-size:9px}
+.me{position:absolute;left:158px;top:338px;width:44px;height:44px;border:1px solid #2bd9ff88;border-radius:50%;animation:p 2.4s ease-out infinite}
+.dot{position:absolute;left:173px;top:351px;width:0;height:0;border:7px solid transparent;border-bottom:18px solid #ffb02e;border-top:0}
+@keyframes p{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.me{animation:none}}
+.chip{height:40px;top:562px;width:102px;gap:6px;font-size:12px}
+.tab{top:676px;width:104px;height:48px;flex-direction:column;gap:2px;font-size:10px;letter-spacing:1px}
+label{font-size:14px;cursor:pointer}
+/* v1.1 : accents rouge et or */
+.title{color:#ffc857}
+.g.sq,.g.chip{border-color:#ffc85788}
+.g.chip svg,.g.sq svg{stroke:#ffc857}
+.search,.mic{border-color:#ffc857;background:rgba(48,30,8,.85)}
+.search svg{stroke:#ffc857}
+.mic{background:rgba(110,16,28,.9);border-color:#ff3b4e}
+.mic svg{stroke:#ffd98a}
+.g.tab.on{border-color:#ff3b4e;background:rgba(95,14,26,.85);color:#ffd98a}
+.g.tab.on svg{stroke:#ffc857}
+.dot{border-bottom-color:#ff3b4e}
+.me{border-color:#ff3b4ecc}
+.map .main{stroke:#ffc857;stroke-opacity:.35}
+</style></head><body>
+<div id="wrap"><div class="phone">
+<svg class="map" viewBox="0 0 360 740" preserveAspectRatio="none"><g stroke="#2bd9ff" stroke-opacity=".12"><path d="M-20 70L380 35"/><path d="M-20 125L380 90"/><path d="M-20 180L380 145"/><path d="M-20 235L380 200"/><path d="M-20 290L380 255"/><path d="M-20 345L380 310"/><path d="M-20 400L380 365"/><path d="M-20 455L380 420"/><path d="M-20 510L380 475"/><path d="M-20 565L380 530"/><path d="M-20 620L380 585"/><path d="M-20 675L380 640"/><path d="M-20 730L380 695"/><path d="M20 -20L50 760"/><path d="M72 -20L102 760"/><path d="M124 -20L154 760"/><path d="M176 -20L206 760"/><path d="M228 -20L258 760"/><path d="M280 -20L310 760"/><path d="M332 -20L362 760"/></g><g stroke="#2bd9ff" stroke-opacity=".45" stroke-width="2"><path d="M-20 170L380 110"/><path class="main" d="M-20 330L380 290"/><path d="M-20 520L380 560"/><path d="M60 -20L110 760"/><path d="M250 -20L215 760"/><path class="main" d="M-20 640L200 430L380 200"/></g></svg>
+<div class="ui">
+<div class="title">SECTEUR ACTUEL<small>SIGNAL GPS : OK</small></div>
+<button class="g sq" style="left:14px;top:20px" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button><b class="n" style="left:52px;top:14px">1</b>
+<button class="g sq" style="right:14px;top:20px" aria-label="Profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.500 7-5.500s6 1.500 7 5.500"/></svg></button><b class="n" style="left:338px;top:14px">2</b>
+<div class="me"></div><div class="dot"></div>
+<button class="g sq" style="right:14px;top:396px" aria-label="Calques"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg></button><b class="n" style="left:338px;top:390px">3</b>
+<button class="g sq" style="right:14px;top:450px" aria-label="Vue 3D"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg></button><b class="n" style="left:338px;top:444px">4</b>
+<button class="g sq" style="right:14px;top:504px" aria-label="Recentrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><b class="n" style="left:338px;top:498px">5</b>
+<button class="g chip" style="left:14px"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>Domicile</button>
+<button class="g chip" style="left:129px"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11"/><path d="M9 8V5h6v3"/></svg>Travail</button>
+<button class="g chip" style="left:244px"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button><b class="n" style="left:4px;top:554px">6</b>
+<button class="g search" style="left:14px;top:612px;width:276px;height:52px;justify-content:flex-start;gap:12px;padding-left:16px;font-size:15px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20"/></svg>Où allons-nous ?</button><b class="n" style="left:4px;top:604px">7</b>
+<button class="g mic" style="left:298px;top:612px;width:48px;height:52px" aria-label="Commande vocale"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0013 0M12 17.500V21"/></svg></button><b class="n" style="left:338px;top:604px">8</b>
+<button class="g tab on" style="left:14px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>EXPLORER</button>
+<button class="g tab" style="left:128px"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 000-6H9a3 3 0 010-6h7"/></svg>TRAJETS</button>
+<button class="g tab" style="left:242px"><svg viewBox="0 0 24 24"><path d="M12 4l2.400 5 5.400.700-4 3.800 1 5.400-4.800-2.600-4.800 2.600 1-5.400-4-3.800 5.400-.700z"/></svg>FAVORIS</button><b class="n" style="left:4px;top:668px">9</b>
+</div></div></div>
+<label><input type="checkbox" checked onchange="document.getElementById('wrap').classList.toggle('off',!this.checked)"> Afficher les numéros</label>
+<script>
+const w=document.getElementById('wrap'),u=document.querySelector('.ui');
+new ResizeObserver(()=>u.style.transform=`scale(${(w.clientWidth-4)/360})`).observe(w);
+</script></body></html>
